@@ -8,32 +8,7 @@ The system implements rigorous feature engineering, time-series split logic (to 
 
 ##  System Architecture
 
-```mermaid
-graph TD
-    A[Excel/CSV Dataset] --> B[Data Processor]
-    B -->|Impute & Reindex| C[Feature Engineer]
-    C -->|Lags, Rolling, Dates, Holidays| D[Train / Validation Split]
-    
-    subgraph "Model Training & Selection Pipeline"
-        D -->|State Train Data| E1[SARIMA Model]
-        D -->|State Train Data| E2[Prophet Model]
-        D -->|State Train Data| E3[XGBoost Model]
-        D -->|State Train Data| E4[LSTM Deep Learning]
-        E1 --> F[Model Evaluator]
-        E2 --> F
-        E3 --> F
-        E4 --> F
-        F -->|Select Best per State| G[Model Registry / Saved Artifacts]
-    end
-    
-    subgraph "FastAPI REST Service"
-        H[/predict Endpoint] -->|Fetch Best Model| G
-        I[/metrics Endpoint] -->|Fetch Evaluation Results| G
-        J[/train Endpoint] -->|Trigger Background Retraining| B
-    end
-```
 
----
 
 ##  Directory Structure
 
