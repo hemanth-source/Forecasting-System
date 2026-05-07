@@ -8,6 +8,9 @@ The system implements rigorous feature engineering, time-series split logic (to 
 
 ##  System Architecture
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/1c24e77a-1d7b-4305-816c-4ee6ae0f1a7b" />
+
+
 
 
 ##  Directory Structure
